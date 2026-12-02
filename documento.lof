@@ -4,8 +4,9 @@
 \contentsline {figure}{\numberline {3}{\ignorespaces Os vértices em cinza formam um conjunto de intervalo com cardinalidade 5.\relax }}{14}{figure.caption.12}%
 \contentsline {figure}{\numberline {4}{\ignorespaces Representação de um grafo simples.\relax }}{16}{figure.caption.13}%
 \contentsline {figure}{\numberline {5}{\ignorespaces Uma representação de um grafo orientado $D$.\relax }}{17}{figure.caption.14}%
-\contentsline {figure}{\numberline {6}{\ignorespaces Gadgets $d_{c_i}$ de cláusulas\relax }}{32}{figure.caption.17}%
-\contentsline {figure}{\numberline {7}{\ignorespaces Gadget $d_{x_i}$ das variáveis\relax }}{33}{figure.caption.18}%
-\contentsline {figure}{\numberline {8}{\ignorespaces Exemplo da construção do teorema~\ref {teo-intervalplanar}\relax }}{33}{figure.caption.19}%
-\contentsline {figure}{\numberline {9}{\ignorespaces Gadget $D_{c_j}$ de cláusulas\relax }}{36}{figure.caption.20}%
-\contentsline {figure}{\numberline {10}{\ignorespaces Gadget $D_{x_i}$ para as variáveis\relax }}{36}{figure.caption.21}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Exemplo de orientações de um $C_4$. Em (a) obtemos $in^-(G)$ e em (d) obtemos $in^+(G)$\relax }}{20}{figure.caption.15}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Gadgets $d_{c_i}$ de cláusulas\relax }}{32}{figure.caption.18}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Gadget $d_{x_i}$ das variáveis\relax }}{33}{figure.caption.19}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Exemplo da construção do teorema~\ref {teo-intervalplanar}\relax }}{33}{figure.caption.20}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Gadget $D_{c_j}$ de cláusulas\relax }}{36}{figure.caption.21}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Gadget $D_{x_i}$ para as variáveis\relax }}{36}{figure.caption.22}%
