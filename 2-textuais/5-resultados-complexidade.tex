@@ -1,5 +1,7 @@
 \chapter{Resultados de Complexidade em Grafos planares}\label{5-complexidade}
 
+Nesta seção, apresentamos que calcular o número de intervalo e o número de envoltória em grafos planares orientados, são ambos problemas \npcs. Dizemos que um grafo $G$ é planar se o mesmo pode ser representado em um plano sem que suas arestas se intersectem, exceto pelos vértices do mesmo. Dizemos que o desenho no plano de um grafo $G$ é um \emph{imersão no plano}.
+
 \section{NP-completude para grafos planares orientados}
 
 Em~\cite{CENTENO200911}, foi provado que no caso não orientado, decidir se o número de intervalo (\inum{P_3}) é no máximo $k$ é um problema NP-completo. Posteriormente,\cite{PENSO201583} mostraram que o problema continua NP-completo mesmo em grafos planares com grau máximo 3. Além disso, em\cite{PENSO201583}, é apresentado o problema \sam.
@@ -12,7 +14,7 @@ Em~\cite{CENTENO200911}, foi provado que no caso não orientado, decidir se o n�
     \sam~é~\npc.
 \end{theorem}
 
-Muitos conceitos de convexidade em grafos se estendem aos grafos orientados. Tendo como base o resultado de \cite{PENSO201583} faremos uma redução do problema \sam para o problema do \ind.
+Muitos conceitos de convexidade em grafos se estendem aos grafos orientados. Tendo como base o resultado de \cite{PENSO201583} faremos uma redução do problema \sam~para o problema do~\ind~em grafos planares.
 
 \problemDef{\ind}{Um grafo planar orientado D e um inteiro positivo \emph{k}}{\inumd{P_3} $\leq k$?}{}{gpinp3}
 
