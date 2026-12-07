@@ -1,25 +1,26 @@
 \chapter{Resultados de Complexidade em Grafos planares}\label{5-complexidade}
 
-Nesta seção, apresentamos que calcular o número de intervalo e o número de envoltória em grafos planares orientados, são ambos problemas \npcs. Dizemos que um grafo $G$ é planar se o mesmo pode ser representado em um plano sem que suas arestas se intersectem, exceto pelos vértices do mesmo. Dizemos que o desenho no plano de um grafo $G$ é um \emph{imersão no plano}.
+Nesta seção, apresentamos que calcular o número de intervalo e o número de envoltória em grafos planares orientados, são ambos problemas \npcs. Dizemos que um grafo $G$ é planar se o mesmo pode ser representado em um plano sem que suas arestas se intersectem, exceto pelos vértices do mesmo. Dizemos que a representação no plano de um grafo $G$ é uma \emph{imersão no plano}.
 
 \section{NP-completude para grafos planares orientados}
 
-Em~\cite{CENTENO200911}, foi provado que no caso não orientado, decidir se o número de intervalo (\inum{P_3}) é no máximo $k$ é um problema NP-completo. Posteriormente,\cite{PENSO201583} mostraram que o problema continua NP-completo mesmo em grafos planares com grau máximo 3. Além disso, em\cite{PENSO201583}, é apresentado o problema \sam.
+Em~\cite{CENTENO200911}, foi provado que no caso não orientado, decidir se o número de intervalo (\inum{P_3}) é no máximo $k$ é um problema NP-completo. Posteriormente,~\cite{PENSO201583} mostraram que o problema continua NP-completo mesmo em grafos planares com grau máximo 3. Além disso, em~\cite{PENSO201583}, é apresentado o problema \sam.
+\kar{reescrever...}
 
-\vspace{5pt}
+\problemDef{\sam}{Um conjunto de cláusulas $F = \{C_1, C_2, \ldots, C_m\}$, um conjunto finito de variáveis booleanas $X = \{x_1, x_2, \ldots, x_n\}$, onde cada cláusula contém no máximo 3 literais, cada variável aparece no máximo 3 vezes, cada literal ocorre no máximo 2 vezes e o grafo bipartido $H_F = (V, E)$ tal que $V = \{w_{c_1}, w_{c_2}, \ldots, w_{c_m}\} \cup \{v_{x_1}, v_{x_2}, \ldots, v_{x_n}\}$ e $E$ contém exatamente os pares $(w_{c_i}, v_{x_j})$ tal que $x_j$ ou $\overline{x_j}$ pertencem a cláusula $C_i$, é planar}{Existe alguma atribuição de valores verdadeiros as variáveis de $X$ que satisfaz $F$?}{}{psam3}
 
-\problemDef{\sam}{Um conjunto de cláusulas $F = \{C_1, C_2, \ldots, C_m\}$, um conjunto finito de variáveis booleanas $X = \{x_1, x_2, \ldots, x_n\}$, onde cada cláusula contém no máximo 3 literais, cada variável aparece no máximo 3 vezes, cada literal ocorre no máximo 2 vezes e o grafo bipartido $H_F = (V, E)$ tal que $V = \{w_{c_1}, w_{c_2}, \ldots, w_{c_m}\} \cup \{v_{x_1}, v_{x_2}, \ldots, v_{x_n}\}$ e $E$ contém exatamente os pares $(w_{c_i}, v_{x_j})$ tal que $x_j$ ou $\overline{x_j}$ pertencem a cláusula $C_i$, é planar}{Existe alguma valoração de valores verdadeiros as variáveis de $X$ que satisfaz $F$?}{}{psam3}
+\kar{A fórmula não está em CNF}
 
 \begin{theorem}[\cite{PENSO201583}]
     \sam~é~\npc.
 \end{theorem}
 
-Muitos conceitos de convexidade em grafos se estendem aos grafos orientados. Tendo como base o resultado de \cite{PENSO201583} faremos uma redução do problema \sam~para o problema do~\ind~em grafos planares.
+Muitos conceitos de convexidade em grafos podem ser adaptados aos grafos orientados. Tendo como base o resultado de~\cite{PENSO201583} faremos uma redução do problema \sam~para o problema do~\ind~em grafos planares.
 
-\problemDef{\ind}{Um grafo planar orientado D e um inteiro positivo \emph{k}}{\inumd{P_3} $\leq k$?}{}{gpinp3}
+\problemDef{\ind em Grafos Planares}{Um grafo planar orientado D e um inteiro positivo \emph{k}}{\inumd{P_3} $\leq k$?}{}{gpinp3}
 
 \begin{theorem}
-    \ind~é~\npc.\label{teo-intervalplanar}
+    \ind~é~\npc~em grafos é planares, mesmo quando todos os vértices são vértices pequenos.\label{teo-intervalplanar}
 \begin{proof}
     Podemos ver que \ind~está em \np~tendo um subconjunto $S$ de vértices de um grafo orientado $D$ como certificado. Neste caso, basta verificar o tamanho do subconjunto $S$ e para cada $v \in V(D) \backslash S$, verificar se existe pelo menos um vértice $v_1 \in N^+(v)$ e pelo menos um vértice $v_2 \in N^-(v)$ que estão em $S$.
 

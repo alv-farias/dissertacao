@@ -10,12 +10,16 @@
 {ARAÚJO, J.; DOURADO, M.; PROTTI, F.; SAMPAIO, R. \textbf{Uma introdução à
   convexidade em grafos}. [S.l.]: Editora do IMPA, 2023.}
 
+\bibitem[ARAÚJO \textit{et al.} 2026]{p3*dir}
+\abntrefinfo{ARAÚJO \textit{et al.}}{ARAÚJO \textit{et al.}}{2026}
+{ARAÚJO, J.; MAIA, A.; MEDEIROS, P.; PENSO, L. On the hull and interval
+  numbers of oriented graphs.
+\textbf{Discrete Applied Mathematics}, v.~387, p. 76--91, 2026.}
+
 \bibitem[Bang-Jensen e Gutin 2001]{bang2001}
 \abntrefinfo{Bang-Jensen e Gutin}{BANG-JENSEN; GUTIN}{2001}
 {BANG-JENSEN, J.; GUTIN, G. \textbf{Digraphs: Theory, Algorithms, and
-  Applications}. Springer, 2001.  (Monographs in Mathematics).
-ISBN 9781852332686. Dispon{\'\i}vel em:
-  \url{https://books.google.com.br/books?id=d3gpAQAAMAAJ}.}
+  Applications}. [S.l.]: Springer, 2001.  (Monographs in Mathematics).}
 
 \bibitem[Calder 1971]{calder1971}
 \abntrefinfo{Calder}{CALDER}{1971}
@@ -28,10 +32,7 @@ ISBN 9781852332686. Dispon{\'\i}vel em:
 {CENTENO, C.~C.; DOURADO, M.~C.; SZWARCFITER, J.~L. On the convexity of paths
   of length two in undirected graphs.
 \textbf{Electronic Notes in Discrete Mathematics}, v.~32, p. 11--18, 2009.
-ISSN 1571-0653.
-DIMAP Workshop on Algorithmic Graph Theory.
-Dispon{\'\i}vel em:
-  \url{https://www.sciencedirect.com/science/article/pii/S1571065309000043}.}
+DIMAP Workshop on Algorithmic Graph Theory.}
 
 \bibitem[Chang \textit{et al.} 2004]{CHANG2004}
 \abntrefinfo{Chang \textit{et al.}}{CHANG \textit{et al.}}{2004}
@@ -42,18 +43,12 @@ ISSN 0195-6698.}
 \bibitem[Chartrand \textit{et al.} 2002]{CHARTRAND2002115}
 \abntrefinfo{Chartrand \textit{et al.}}{CHARTRAND \textit{et al.}}{2002}
 {CHARTRAND, G.; {Frederick Fink}, J.; ZHANG, P. Convexity in oriented graphs.
-\textbf{Discrete Applied Mathematics}, v.~116, n.~1, p. 115--126, 2002.
-ISSN 0166-218X.
-Dispon{\'\i}vel em:
-  \url{https://www.sciencedirect.com/science/article/pii/S0166218X00003826}.}
+\textbf{Discrete Applied Mathematics}, v.~116, n.~1, p. 115--126, 2002.}
 
 \bibitem[Chartrand e Zhang 2000]{CHARTRAND2000181}
 \abntrefinfo{Chartrand e Zhang}{CHARTRAND; ZHANG}{2000}
 {CHARTRAND, G.; ZHANG, P. The geodetic number of an oriented graph.
-\textbf{European Journal of Combinatorics}, v.~21, n.~2, p. 181--189, 2000.
-ISSN 0195-6698.
-Dispon{\'\i}vel em:
-  \url{https://www.sciencedirect.com/science/article/pii/S0195669899903013}.}
+\textbf{European Journal of Combinatorics}, v.~21, n.~2, p. 181--189, 2000.}
 
 \bibitem[Cormen 2012]{cormen2012algoritmos}
 \abntrefinfo{Cormen}{CORMEN}{2012}
@@ -87,15 +82,12 @@ Dispon{\'\i}vel em:
 \abntrefinfo{Farias \textit{et al.}}{FARIAS \textit{et al.}}{2026}
 {FARIAS Álvaro; MAIA, A.~K.; COSTA, N. Espectro do número de intervalo na
   convexidade p3*. In:  \textbf{Anais do XI Encontro de Teoria da
-  Computação}. Porto Alegre, RS, Brasil: SBC, 2026. p. 129--132.
-ISSN 2595-6116. Dispon{\'\i}vel em:
-  \url{https://sol.sbc.org.br/index.php/etc/article/view/43652}.}
+  Computação}. Porto Alegre, RS, Brasil: SBC, 2026. p. 129--132.}
 
 \bibitem[Garey e Johnson 1990]{garey1990}
 \abntrefinfo{Garey e Johnson}{GAREY; JOHNSON}{1990}
 {GAREY, M.~R.; JOHNSON, D.~S. \textbf{Computers and Intractability; A Guide to
-  the Theory of NP-Completeness}. USA: W. H. Freeman \& Co., 1990.
-ISBN 0716710455.}
+  the Theory of NP-Completeness}. USA: W. H. Freeman \& Co., 1990.}
 
 \bibitem[Gary \textit{et al.} 2003]{CHARTRAND2003}
 \abntrefinfo{Gary \textit{et al.}}{GARY \textit{et al.}}{2003}
@@ -106,10 +98,7 @@ ISBN 0716710455.}
 \bibitem[Harary \textit{et al.} 1993]{HARARY199389}
 \abntrefinfo{Harary \textit{et al.}}{HARARY \textit{et al.}}{1993}
 {HARARY, F.; LOUKAKIS, E.; TSOUROS, C. The geodetic number of a graph.
-\textbf{Mathematical and Computer Modelling}, v.~17, n.~11, p. 89--95, 1993.
-ISSN 0895-7177.
-Dispon{\'\i}vel em:
-  \url{https://www.sciencedirect.com/science/article/pii/0895717793902592}.}
+\textbf{Mathematical and Computer Modelling}, v.~17, n.~11, p. 89--95, 1993.}
 
 \bibitem[Harary e Nieminen 1981]{harary1981}
 \abntrefinfo{Harary e Nieminen}{HARARY; NIEMINEN}{1981}
@@ -120,17 +109,7 @@ Dispon{\'\i}vel em:
 \abntrefinfo{Lu}{LU}{2007}
 {LU, C.-h. The geodetic numbers of graphs and digraphs.
 \textbf{Science in China Series A: Mathematics}, v.~50, n.~8, p. 1163--1172,
-  aug 2007.
-ISSN 1862-2763.
-Dispon{\'\i}vel em: \url{https://doi.org/10.1007/s11425-007-0048-x}.}
-
-\bibitem[Medeiros 2024]{Medeiros2024Convexidade}
-\abntrefinfo{Medeiros}{MEDEIROS}{2024}
-{MEDEIROS, P. P.~d.
-\textbf{Convexidade em grafos orientados e convexidade de ciclos}.
-90~p. Tese (Tese (Doutorado em Matemática)) --- Universidade Federal do
-  Ceará, Fortaleza, 2024. Orientador: Júlio César Silva Araújo.
-  Coorientadora: Ana Karolinna Maia de Oliveira.}
+  aug 2007.}
 
 \bibitem[Penso \textit{et al.} 2015]{PENSO201583}
 \abntrefinfo{Penso \textit{et al.}}{PENSO \textit{et al.}}{2015}
@@ -146,9 +125,7 @@ Algorithmic Aspects in Information and Management.}
 
 \bibitem[West 2001]{west2001introduction}
 \abntrefinfo{West}{WEST}{2001}
-{WEST, D. \textbf{Introduction to Graph Theory}. Prentice Hall, 2001.
-  (Featured Titles for Graph Theory).
-ISBN 9780130144003. Dispon{\'\i}vel em:
-  \url{https://books.google.com.br/books?id=TuvuAAAAMAAJ}.}
+{WEST, D. \textbf{Introduction to Graph Theory}. [S.l.]: Prentice Hall, 2001.
+  (Featured Titles for Graph Theory).}
 
 \end{thebibliography}
