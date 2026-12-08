@@ -73,6 +73,35 @@ Muitos conceitos de convexidade em grafos podem ser adaptados aos grafos orienta
         \end{subfigure}\caption{Gadgets $d_j$ de cláusulas}\label{gadgetsInt}
     \end{figure}
 
+    \begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+    wnode/.style={circle, draw, fill=white, minimum size=5mm, inner sep=0pt},
+    bnode/.style={circle, draw, fill=black, minimum size=5mm, inner sep=0pt},
+    arc/.style={-{Triangle[length=2.5mm]}, thick, shorten >=1pt, shorten <=1pt}
+    ]
+
+    \node[bnode, label=left:{$t_i^1$}](t1) at (0,0){};
+    \node[bnode, label=above:{$f_i^1$}](f1) at (1,1.5){};
+    \node[bnode, label=above:{$a_i^4$}](a4) at (2.5,1.5){};
+    \node[bnode, label=above:{$a_i^3$}](a3) at (4,1.5){};
+    \node[bnode, label=right:{$t_i^2$}](t2) at (5,0){};
+    \node[bnode, label=below:{$f_i^2$}](f2) at (4,-1.5){};
+    \node[bnode, label=below:{$a_i^2$}](a2) at (2.5,-1.5){};
+    \node[bnode, label=below:{$a_i^1$}](a1) at (1,-1.5){};
+
+    \draw[arc] (t1) -- (f1);
+    \draw[arc] (f1) -- (a4);
+    \draw[arc] (a4) -- (a3);
+    \draw[arc] (a3) -- (t2);
+    \draw[arc] (t2) -- (f2);
+    \draw[arc] (f2) -- (a2);
+    \draw[arc] (a2) -- (a1);
+    \draw[arc] (a1) -- (t1);
+    \end{tikzpicture}
+    \caption{Gadget $d_{x_i}$ das variáveis}\label{fig:gadgetVarInt}
+\end{figure}
+
     Considerando a representação plana do grafo $H_F$ como um \emph{template} para o grafo orientado $D$, adicionamos arcos que conectam os \emph{gadgets} da seguinte forma: 
 
     \begin{itemize}
@@ -98,9 +127,9 @@ Como $A$ é uma atribuição de valores verdade, cada cláusula deve ser satisfe
 Por outro lado, seja $S_A \subseteq V(D)$ um conjunto de intervalo tal que $|S_A| = 4n+m_2+3m_3 = k$, obtemos uma atribuição de valores $A$ da seguinte forma:
 \begin{enumerate}
     \item Todo vértice extremo está em $S_A$
-    \item No \emph{gadget} $d_j$ quando a cláusula tem até 2 literais, pelo ponto anterior, já temos um vértice em $S_A$ e exatamente 2 vértices do \emph{gadget} $d_{c_j}$ quando a cláusula tem exatamente 3 literais já estão em $S_A$, logo, temos que adicionar exatamente 1. Como $|S_A| = k$, temos que exatamente 4 vértices do \emph{gadget} $d_{x_i}$ devem estar em $S_A$. Pela construção do digrafo $D$, vemos que as únicas configurações possíveis são: Adicionar os vértices $\{t^1_{x_i},t^2_{x_i},a^2_{x_i},a^4_{x_i}\}$ ao conjunto $S_A$ ou adicionar os vértices $\{f^1_{x_i},f^2_{x_i},a^1_{x_i},a^3_{x_i}\}$.
+    \item No \emph{gadget} $d_j$ quando a cláusula tem até 2 literais, pelo ponto anterior, já temos um vértice em $S_A$ e exatamente 2 vértices do \emph{gadget} $d_j$ quando a cláusula tem exatamente 3 literais já estão em $S_A$, logo, temos que adicionar exatamente 1. Como $|S_A| = k$, temos que exatamente 4 vértices do \emph{gadget} $d_i$ devem estar em $S_A$, pois, pela construção do digrafo $D$, temos que o \emph{gadget} de variável é um ciclo direcionado e neste caso, é necessário 4 vértices para que todo o ciclo seja contamidado em um único passo, ver figura~\ref{fig:gadgetciclo-1} e figura~\ref{fig:gadgetciclo-2}. Perceba que mesmo com os vértices externos podendo ajudar na contaminação, não é possível contaminar o ciclo com qualquer configuração, sem perda de generalidade, ver figura~\ref{fig:gadgetciclor-1} e figura~\ref{fig:gadgetciclor-2}. Com isso, devemos adicionar os vértices $\{t^1_i,t^2_i,a^2_i,a^4_i\}$ ao conjunto $S_A$ ou adicionar os vértices $\{f^1_i,f^2_i,a^1_i,a^3_i\}$ ao conjunto $S_A$.
     
-    \begin{figure}[ht]
+    \begin{figure}[h]
     \centering
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
@@ -136,7 +165,7 @@ Por outro lado, seja $S_A \subseteq V(D)$ um conjunto de intervalo tal que $|S_A
         \draw[arc] (t1) -- (e2);
         \draw[arc] (t2) -- (e3);
         \end{tikzpicture}
-        \caption{Configuração 1 que gera todo o ciclo sem vértice externo.}\label{fig:inf-af}
+        \caption{Configuração 1 que gera todo o ciclo sem vértice externo.}\label{fig:gadgetciclo-1}
     \end{subfigure}
     \hfill
     \begin{subfigure}[t]{0.48\textwidth}
@@ -173,7 +202,7 @@ Por outro lado, seja $S_A \subseteq V(D)$ um conjunto de intervalo tal que $|S_A
         \draw[arc] (t1) -- (e2);
         \draw[arc] (t2) -- (e3);
         \end{tikzpicture}
-        \caption{Configuração 2 que gera todo o ciclo sem vértice externo.}\label{fig:inf}
+        \caption{Configuração 2 que gera todo o ciclo sem vértice externo.}\label{fig:gadgetciclo-2}
     \end{subfigure}
 
     \vspace{1.5em}
@@ -212,7 +241,7 @@ Por outro lado, seja $S_A \subseteq V(D)$ um conjunto de intervalo tal que $|S_A
         \draw[arc] (t1) -- (e2);
         \draw[arc] (t2) -- (e3);
         \end{tikzpicture}
-        \caption{Configuração ruim 1 que não gera o ciclo todo, mesmo com vértices externos.}\label{fig:in}
+        \caption{Configuração ruim 1 que não gera o ciclo todo, mesmo com vértices externos.}\label{fig:gadgetciclor-1}
     \end{subfigure}
     \hfill
     \begin{subfigure}[t]{0.48\textwidth}
@@ -249,46 +278,20 @@ Por outro lado, seja $S_A \subseteq V(D)$ um conjunto de intervalo tal que $|S_A
         \draw[arc] (t1) -- (e2);
         \draw[arc] (t2) -- (e3);
     \end{tikzpicture}
-        \caption{Configuração ruim 2 que não gera o ciclo todo, mesmo com vértices externos}\label{fig:i}
+        \caption{Configuração ruim 2 que não gera o ciclo todo, mesmo com vértices externos}\label{fig:gadgetciclor-2}
     \end{subfigure}
 
-    \caption{Processo de infecção do ciclo na convexidade $P_3$ direcionada em um passo com 4 vértices}\label{fig:conve}
-\end{figure}
+    \caption{Processo de infecção do ciclo na convexidade $P_3$ direcionada em um passo com 4 vértices}\label{fig:gadgetciclo-configs}
+    \end{figure}
     
-    \item Com isso, $x_i = verdadeiro$ se e somente se $\{t^1_{x_i},t^2_{x_i},a^2_{x_i},a^4_{x_i}\} \in S_A$. Desta forma, temos que cada \emph{gadget} $d_{c_j}$ deve ter um vizinho em $S_A$, se não, $S_A$ não seria um conjunto de intervalo do digrafo $D$ ou $|S_A| > k$, já que mais vértices em cada \emph{gadget} de cláusula estariam em $S_A$. Portanto, se $D$ tem um conjunto de intervalo de tamanho $4n+m_2+3m_3$, então, a fórmula $F$ é satisfeita.
 \end{enumerate}
+
+Portanto, $x_i = verdadeiro$ se e somente se $\{t^1_{x_i},t^2_{x_i},a^2_{x_i},a^4_{x_i}\} \in S_A$. Desta forma, temos que cada \emph{gadget} $d_{c_j}$ deve ter um vizinho em $S_A$, se não, $S_A$ não seria um conjunto de intervalo do digrafo $D$ ou $|S_A| > k$, já que mais vértices em cada \emph{gadget} de cláusula estariam em $S_A$. Portanto, se $D$ tem um conjunto de intervalo de tamanho $4n+m_2+3m_3$, então, a fórmula $F$ é satisfeita.
 
 \end{proof}
 \end{theorem}
 
-\begin{figure}[ht]
-    \centering
-    \begin{tikzpicture}[
-    wnode/.style={circle, draw, fill=white, minimum size=5mm, inner sep=0pt},
-    bnode/.style={circle, draw, fill=black, minimum size=5mm, inner sep=0pt},
-    arc/.style={-{Triangle[length=2.5mm]}, thick, shorten >=1pt, shorten <=1pt}
-    ]
 
-    \node[bnode, label=left:{$t_i^1$}](t1) at (0,0){};
-    \node[bnode, label=above:{$f_i^1$}](f1) at (1,1.5){};
-    \node[bnode, label=above:{$a_i^4$}](a4) at (2.5,1.5){};
-    \node[bnode, label=above:{$a_i^3$}](a3) at (4,1.5){};
-    \node[bnode, label=right:{$t_i^2$}](t2) at (5,0){};
-    \node[bnode, label=below:{$f_i^2$}](f2) at (4,-1.5){};
-    \node[bnode, label=below:{$a_i^2$}](a2) at (2.5,-1.5){};
-    \node[bnode, label=below:{$a_i^1$}](a1) at (1,-1.5){};
-
-    \draw[arc] (t1) -- (f1);
-    \draw[arc] (f1) -- (a4);
-    \draw[arc] (a4) -- (a3);
-    \draw[arc] (a3) -- (t2);
-    \draw[arc] (t2) -- (f2);
-    \draw[arc] (f2) -- (a2);
-    \draw[arc] (a2) -- (a1);
-    \draw[arc] (a1) -- (t1);
-    \end{tikzpicture}
-    \caption{Gadget $d_{x_i}$ das variáveis}\label{fig:gadgetVarInt}
-\end{figure}
 
 Uma ilustração de um exemplo de construção para a prova do teorema~\ref{teo-intervalplanar} é visto na figura~\ref{reducaoInt}. A fórmula lógica do exemplo é: $F = (x_1)\land (\overline{x_1} \lor x_2 \lor x_3) \land (x_2) \land (\overline{x_2} \lor \overline{x_3} \lor x_1)$. Sendo a atribuição $A = \{x_1 = verdadeiro, x_2 = verdadeiro, x_3 = falso\}$, é possível obter um conjunto de intervalo $S \subseteq V(D)$. Os vértices pretos são os vértices selecionados para o conjunto de intervalo e os vértices brancos são os vértices contaminados.
 
@@ -415,17 +418,17 @@ Uma ilustração de um exemplo de construção para a prova do teorema~\ref{teo-
 
     \draw[arc] (c2-f2) to[bend left=20] (cl4-c2);
     \end{tikzpicture}
-    \caption{Exemplo da construção do teorema~\ref{teo-intervalplanar}}\label{reducaoInt}
+    \caption{$F = (x_1)\land (\overline{x_1} \lor x_2 \lor x_3) \land (x_2) \land (\overline{x_2} \lor \overline{x_3} \lor x_1)$}\label{reducaoInt}
 \end{figure}
 
 Além do número de intervalo, outro parâmetro bastante estudado é o número de envoltória que também se estende aos grafos orientados. Tendo com base o resultado de~\cite{PENSO201583} faremos uma redução do problema \sam~para o problema \hnd~em grafos planares.
 
 
 
-\problemDef{\hnd}{Um grafo planar orientado D e um inteiro positivo \emph{k}}{\hnumd{P_3} $\leq k$?}{}{gphnp3}
+\problemDef{\hnd em Grafos Planares}{Um grafo planar orientado D e um inteiro positivo \emph{k}}{\hnumd{P_3} $\leq k$?}{}{gphnp3}
 
 \begin{theorem}
-    \hnd~é~\npc.
+    \hnd~é~\npc~em grafos planares.
     \begin{proof}
     Podemos ver que \hnd~está em \np~tendo um subconjunto $S$ de vértices de um grafo orientado $D$ como certificado. Neste caso, basta verificar se ao aplicarmos a função de intervalo $I(S)$, obtemos $I^k(S) = V(D)$, onde $k$ é a $k$-ésima aplicação da função de intervalo e $k \leq |V(D)|$.
 

@@ -6,8 +6,8 @@
 \contentsline {figure}{\numberline {5}{\ignorespaces Uma representação de um grafo orientado $D$.}}{17}{figure.caption.14}%
 \contentsline {figure}{\numberline {6}{\ignorespaces Exemplo de orientações de um $C_4$. Em (a) obtemos $in^-(G)$ e em (d) obtemos $in^+(G)$}}{20}{figure.caption.15}%
 \contentsline {figure}{\numberline {7}{\ignorespaces Gadgets $d_j$ de cláusulas}}{31}{figure.caption.18}%
-\contentsline {figure}{\numberline {8}{\ignorespaces Processo de infecção do ciclo na convexidade $P_3$ direcionada em um passo com 4 vértices}}{33}{figure.caption.19}%
-\contentsline {figure}{\numberline {9}{\ignorespaces Gadget $d_{x_i}$ das variáveis}}{34}{figure.caption.20}%
-\contentsline {figure}{\numberline {10}{\ignorespaces Exemplo da construção do teorema~\ref {teo-intervalplanar}}}{34}{figure.caption.21}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Gadget $d_{x_i}$ das variáveis}}{32}{figure.caption.19}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Processo de infecção do ciclo na convexidade $P_3$ direcionada em um passo com 4 vértices}}{34}{figure.caption.20}%
+\contentsline {figure}{\numberline {10}{\ignorespaces $F = (x_1)\land (\overline {x_1} \lor x_2 \lor x_3) \land (x_2) \land (\overline {x_2} \lor \overline {x_3} \lor x_1)$}}{34}{figure.caption.21}%
 \contentsline {figure}{\numberline {11}{\ignorespaces Gadget $D_{c_j}$ de cláusulas}}{37}{figure.caption.22}%
 \contentsline {figure}{\numberline {12}{\ignorespaces Gadget $D_{x_i}$ para as variáveis}}{37}{figure.caption.23}%
