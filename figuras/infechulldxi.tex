@@ -1,0 +1,107 @@
+\begin{tikzpicture}[
+    wnode/.style={circle, draw, fill=white, minimum size=2mm, inner sep=0pt},
+    bnode/.style={circle, draw, fill=black, minimum size=2mm, inner sep=0pt},
+    gnode/.style={circle, draw, fill=gray, minimum size=2mm, inner sep=0pt},
+    rnode/.style={circle, draw, fill=red, minimum size=2mm, inner sep=0pt},
+    grnode/.style={circle, draw, fill=green, minimum size=2mm, inner sep=0pt},
+    blnode/.style={circle, draw, fill=blue, minimum size=2mm, inner sep=0pt},
+    pnode/.style={circle, draw, fill=pink, minimum size=2mm, inner sep=0pt},
+    arc/.style={-{Triangle[length=1.5mm]}, line width=1pt, shorten >=1pt, shorten <=1pt},
+    scale=0.38
+    ]
+    \begin{scope}[name prefix=x1-]
+        %caminho do lado esquerdo
+        \node[bnode, label=above:$a_{x_i}^1$](a1) at (0,0){};
+        %vértices internos do caminho ax2-ax1 (i)
+        \node[gnode](i1) at (3,0){};
+        \node[gnode](i2) at (6,0){};
+        \node[gnode](i3) at (9,0){};
+        \node[gnode](i4) at (12,0){};
+        \node[gnode](i5) at (15,0){};
+        %extremidade do caminho
+        \node[rnode, label=above:$a_{x_i}^2$](a2) at (18,0){};
+
+        %vértice abaixo do ax2 (ax3)
+        \node[gnode, label=below:$a_{x_i}^3$](a3) at (18,-6){};
+
+        
+
+        %vértices pedurados nos internos do caminho ax2-ax1 (pi) (2 a 5)
+        \node[bnode](pi2) at (6,-2){};
+        \node[bnode](pi3) at (9,-2){};
+        \node[bnode](pi4) at (12,-2){};
+        \node[bnode](pi5) at (15,-2){};
+
+        %base da casinha em cima dos internos (bci) (2 a 5)
+        \node[grnode](bci2) at (6,2){};
+        \node[grnode](bci3) at (9,2){};
+        \node[grnode](bci4) at (12,2){};
+        \node[grnode](bci5) at (15,2){};
+
+        %vértices pendurados na base da casinha (pbc)
+        \node[bnode](pbc2) at (4.3,2){};
+        \node[bnode](pbc3) at (7.3,2){};
+        \node[bnode](pbc4) at (10.3,2){};
+        \node[bnode](pbc5) at (13.3,2){};
+        
+        %topo das casinhas (tc)
+        \node[blnode](tc1) at (4.5,4){};
+        \node[blnode](tc2) at (7.5,4){};
+        \node[blnode](tc3) at (10.5,4){};
+        \node[blnode](tc4) at (13.5,4){};
+
+        %topo do topo da casinha (na coluna 2 e 4)
+        \node[pnode, label=above:$a_{x_i}^{10}$](ttci1) at (6,6){};
+        \node[pnode, label=above:$a_{x_i}^{9}$](ttci2) at (12,6){};
+
+        %arcos do caminho ax2-ax1 em D_xi
+        \draw[arc] (a2) to (i5);
+        \draw[arc] (i5) to (i4);
+        \draw[arc] (i4) to (i3);
+        \draw[arc] (i3) to (i2);
+        \draw[arc] (i2) to (i1);
+        \draw[arc] (i1) to (a1);
+
+        %arcos dos internos para os pendurados (i2 a i5)
+        \draw[arc] (i2) to (pi2);
+        \draw[arc] (i3) to (pi3);
+        \draw[arc] (i4) to (pi4);
+        \draw[arc] (i5) to (pi5);
+
+        %arcos dos internos para a base das casinhas (i2 a i5)
+        \draw[arc] (i2) to (bci2);
+        \draw[arc] (i3) to (bci3);
+        \draw[arc] (i4) to (bci4);
+        \draw[arc] (i5) to (bci5);
+
+        %arcos da base da casinha para os pendurados (bci2 a bci5)
+        \draw[arc] (bci2) to (pbc2);
+        \draw[arc] (bci3) to (pbc3);
+        \draw[arc] (bci4) to (pbc4);
+        \draw[arc] (bci5) to (pbc5);
+
+        %arcos da base para os topos das casinhas
+        \draw[arc] (bci2) to (tc1);
+        \draw[arc] (bci3) to (tc2);
+        \draw[arc] (bci4) to (tc3);
+        \draw[arc] (bci5) to (tc4);
+
+        \draw[arc, rounded corners=6mm] (tc1) -| (i1);
+        \draw[arc] (tc2) to (bci2);
+        \draw[arc] (tc3) to (bci3);
+        \draw[arc] (tc4) to (bci4);
+
+        %arcos do topo da casinha para o topo
+        \draw[arc] (ttci1) to (tc1);
+        \draw[arc] (ttci2) to (tc3);
+        \draw[arc] (tc4) to (ttci2);
+        \draw[arc] (tc2) to (ttci1);
+
+        %arco do primeiro interno para o ax3
+        \draw[arc, rounded corners=8mm] (i1) |- (a3);
+
+        \draw[arc] (a3) to[out=120, in=240] (a2);
+
+    \end{scope}
+        
+    \end{tikzpicture}

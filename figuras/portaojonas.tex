@@ -1,0 +1,24 @@
+\begin{tikzpicture}[
+    wnode/.style={circle, draw, fill=white, minimum size=2mm, inner sep=0pt},
+    bnode/.style={circle, draw, fill=black, minimum size=2mm, inner sep=0pt},
+    gnode/.style={circle, draw, fill=gray, minimum size=2mm, inner sep=0pt},
+    rnode/.style={circle, draw, fill=red, minimum size=2mm, inner sep=0pt},
+    grnode/.style={circle, draw, fill=green, minimum size=2mm, inner sep=0pt},
+    blnode/.style={circle, draw, fill=blue, minimum size=2mm, inner sep=0pt},
+    pnode/.style={circle, draw, fill=pink, minimum size=2mm, inner sep=0pt},
+    arc/.style={-{Triangle[length=1.5mm]}, line width=1pt, shorten >=1pt, shorten <=1pt},
+    scale=0.38
+    ]
+        \node[draw=none, fill=none] (A) at (-4,0) {$\ldots$};
+        \node[draw=none, fill=none] (B) at (-4,-9) {$\ldots$};
+
+        \node[bnode, label=above:$a_{x_i}^2$](a2) at (0,0){};
+        \node[bnode, label=below:$a_{x_i}^3$](a3) at (0,-9){};
+
+        \node[bnode](m) at (4.5,-4.5){};
+        \node[bnode](t) at (4.5,-4.5){};
+        
+        \draw[arc] (a3) to[out=120, in=240] (a2);
+        \draw[arc] (a2) to (A);
+        \draw[arc] (B) to (a3);
+    \end{tikzpicture}
