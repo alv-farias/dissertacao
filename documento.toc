@@ -11,11 +11,13 @@
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
 \contentsline {chapter}{\chapternumberline {2}\MakeTextUppercase []{Conceitos Básicos}}{15}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Grafos e Digrafos}{15}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Complexidade Computacional}{17}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Classes de complexidade}{17}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Classes de Grafos (Digrafos)}{16}{subsection.2.1.1}%
+\contentsline {section}{\numberline {2.2}Convexidade em Grafos (orientados)}{17}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Complexidade Computacional}{17}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Classes de complexidade}{18}{subsection.2.3.1}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
 \contentsline {chapter}{\chapternumberline {3}\MakeTextUppercase []{Espectro do número de intervalo P3 orientado}}{19}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Continuidade do espectro}{21}{section.3.1}%
+\contentsline {section}{\numberline {3.1}Continuidade do espectro}{20}{section.3.1}%
 \contentsline {section}{\numberline {3.2}Limitantes do espectro do número de intervalo em árvores, caminhos e ciclos}{23}{section.3.2}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
 \contentsline {chapter}{\chapternumberline {4}\MakeTextUppercase []{Algoritmo polinomial para conjunto de intervalo e conjunto de envoltória na convexidade P3 orientada}}{25}{chapter.4}%

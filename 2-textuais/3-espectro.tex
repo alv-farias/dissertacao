@@ -1,12 +1,12 @@
 \chapter{Espectro do número de intervalo P3 orientado}\label{3-espectro}
 
-Dado um grafo $G$ e um parâmetro de convexidade, o \emph{espectro} de um determinado parâmetro é o conjunto de valores que o mesmo assume em todas as possíveis orientações de $G$, denotado por $S_c$, onde $c$ é uma convexidade de sua escolha, por exemplo, $S_g$ é o espectro \emph{geodésico}. Formalmente o conceito de espectro foi introduzido na convexidade geodésica em~\cite{CHANG2004}, em que o parâmetro estudado foi o \emph{número de intervalo} que também é chamado de \emph{número geodésico}, também foi introduzido o conceito de \emph{espectro geodésico forte}, em que temos apenas orientações fortes do grafo $G$, vale ressaltar que um grafo $G$ tem orientações fortes se e somente se não tem pontes e é conexo. Dizemos que o espectro é \emph{contínuo} se o mesmo assume todos os valores inteiros no intervalo entre o limite inferior e o limite superior.
+Dado um grafo $G$ e um parâmetro de convexidade, o \emph{espectro} de um determinado parâmetro é o conjunto de valores que o mesmo assume em todas as possíveis orientações de $G$, denotado por $S_c$, onde $c$ é uma convexidade de sua escolha, por exemplo, $S_g$ é o espectro \emph{geodésico}. O problema do espectro em convexidade busca entender principalmente como as orientações de um determinado grafo afetam o valor de um determinado parâmetro. Formalmente o conceito de espectro foi introduzido na convexidade geodésica em~\cite{CHANG2004}, em que o parâmetro estudado foi o \emph{número de intervalo} que também é chamado de \emph{número geodésico}, também foi introduzido o conceito de \emph{espectro geodésico forte}, em que temos apenas orientações fortes do grafo $G$, vale ressaltar que um grafo $G$ tem orientações fortes se e somente se não tem pontes e é conexo. Dizemos que o espectro é \emph{contínuo} se o mesmo assume todos os valores inteiros no intervalo entre o limite inferior e o limite superior.
 
-Os resultados dessa sessão foram publicados como resumo expandido nos anais do \emph{XI Encontro de Teoria da Computação}~\cite{ALVARO2026}. O problema do espectro em convexidade busca entender principalmente como as orientações de um determinado grafo afetam o valor de um determinado parâmetro. Em~\cite{Lu2007}, por exemplo, é investigado se para algum grafo $G$, o \emph{número de intervalo} $in(G)$ está no seu espectro geodésico e investiga quais classes de grafos possuem a propriedade $in(G) \in S_g(G)$ ou $in(G) \notin S_g(G)$.
+% Em~\cite{Lu2007}, por exemplo, é investigado se para algum grafo $G$, o \emph{número de intervalo} $in(G)$ está no seu espectro geodésico e investiga quais classes de grafos possuem a propriedade $in(G) \in S_g(G)$ ou $in(G) \notin S_g(G)$.
 
-O \emph{número de intervalo} foi introduzido em~\cite{HARARY199389} e em~\cite{CHARTRAND2000181} o parâmetro foi estendido para grafos orientados. Ainda em~\cite{CHARTRAND2000181} foram introduzidos dois parâmetros importantes para o estudo do espectro. O \emph{número de intervalo inferior}, denotado por $in^-(G)$ e o \emph{número de intervalo superior}, denotado por $in^+(G)$. Basicamente, é o menor valor obtido dentre todas as possíveis orientações de $G$ e o maior valor obtido dentre todas as possíveis orientações de $G$.
+% O \emph{número de intervalo} foi introduzido em~\cite{HARARY199389} e em~\cite{CHARTRAND2000181} o parâmetro foi traduzido para grafos orientados. Ainda em~\cite{CHARTRAND2000181} foram introduzidos dois parâmetros importantes para o estudo do espectro. O \emph{número de intervalo inferior}, denotado por $in^-(G)$ e o \emph{número de intervalo superior}, denotado por $in^+(G)$. Basicamente, são o menor valor obtido dentre todas as possíveis orientações de $G$ e o maior valor obtido dentre todas as possíveis orientações de $G$.
 
-Observe que os parâmetros $in^-(G)$ e $in^+(G)$ são os limites de qualquer espectro do número de intervalo. Ainda em~\cite{HARARY199389} foi o seguinte problema na convexidade geodésica foi enunciado:
+Observe que os parâmetros $in^-(G)$ e $in^+(G)$ são os limites de qualquer espectro do número de intervalo. Em~\cite{HARARY199389} o seguinte problema na convexidade geodésica foi enunciado:
 
 \begin{pro}
 	Para cada grafo conexo $G$ e todo inteiro $k$ com $in^-(G) \leq k \leq in^+(G)$, existe uma orientação $D$ de $G$ com $g(D) = k$?
@@ -54,6 +54,8 @@ O objetivo desta sessão é analisar o espectro do \textit{número de intervalo}
     \caption{Exemplo de orientações de um $C_4$. Em (a) obtemos $in^-(G)$ e em (d) obtemos $in^+(G)$}
     \label{fig:exemplo-espec}
 \end{figure}
+
+Os resultados dessa sessão foram publicados como resumo expandido nos anais do \emph{XI Encontro de Teoria da Computação}~\cite{ALVARO2026}.
 
 \section{Continuidade do espectro}
 

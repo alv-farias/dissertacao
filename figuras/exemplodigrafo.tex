@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=.8,
+            vertex/.style={circle, draw, thick, minimum size=0.9cm, font=\normalsize},
+            arco/.style={-{Latex[length=1.5mm, width=2.4mm]}, line width=1.1pt},
+            branco/.style={fill=white},
+            cinza/.style={fill=gray!40, draw=gray!70!black},
+            azul/.style={fill=blue!20, draw=blue!60!black},
+            vermelho/.style={fill=red!30, draw=red!70!black}
+        ]
+	
+        \node[vertex, branco] (v1) at (0, 2) {$v_1$};
+        \node[vertex, branco] (v2) at (0, 0) {$v_2$};
+        \node[vertex, branco] (v3) at (2.2, 1) {$v_3$};
+        \node[vertex, branco] (v4) at (4.4, 0) {$v_4$};
+        \node[vertex, branco] (v5) at (4.4, 2) {$v_5$};
+        \node[vertex, branco] (v6) at (6.6, 1) {$v_6$};
+
+        \draw[arco] (v1) -- (v3);
+        \draw[arco] (v3) -- (v2);
+        \draw[arco] (v4) -- (v2);
+        \draw[arco] (v3) -- (v4);
+        \draw[arco] (v1) -- (v5);
+        \draw[arco] (v5) -- (v3);
+        \draw[arco] (v6) -- (v4);
+        \draw[arco] (v5) -- (v6);
+
+\end{tikzpicture}
