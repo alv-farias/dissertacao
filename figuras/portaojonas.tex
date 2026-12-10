@@ -9,16 +9,194 @@
     arc/.style={-{Triangle[length=1.5mm]}, line width=1pt, shorten >=1pt, shorten <=1pt},
     scale=0.38
     ]
-        \node[draw=none, fill=none] (A) at (-4,0) {$\ldots$};
-        \node[draw=none, fill=none] (B) at (-4,-9) {$\ldots$};
+        % xi
+        \begin{scope}[name prefix=xi-]
+            \node[draw=none, fill=none] (A) at (-4,0) {$\ldots$};
+            \node[draw=none, fill=none] (B) at (-4,-9) {$\ldots$};
 
-        \node[bnode, label=above:$a_{x_i}^2$](a2) at (0,0){};
-        \node[bnode, label=below:$a_{x_i}^3$](a3) at (0,-9){};
+            % Vértices dos cantos e centro
+            \node[bnode, label=above:$a_{x_i}^2$] (a2) at (0,0) {};
+            \node[bnode, label=below:$a_{x_i}^3$] (a3) at (0,-9) {};
+            \node[bnode, label=above:$a_{x_i}^4$] (a4) at (9,0) {};
+            \node[bnode, label=below:$a_{x_i}^5$] (a5) at (9,-9) {};
+            \node[bnode] (m) at (4.5,-4.5) {};
 
-        \node[bnode](m) at (4.5,-4.5){};
-        \node[bnode](t) at (4.5,-4.5){};
+            % Vértices dos 4 losangos
+            \node[bnode] (l2a) at (3.5,-1) {};
+            \node[bnode] (l2b) at (1,-3.5) {};
+
+            \node[bnode] (l3a) at (1,-5.5) {};
+            \node[bnode] (l3b) at (3.5,-8) {};
+
+            \node[bnode] (l5a) at (8,-5.5) {};
+            \node[bnode] (l5b) at (5.5,-8) {};
+
+            \node[bnode] (l4a) at (5.5,-1) {};
+            \node[bnode] (l4b) at (8,-3.5) {};
+
+            % Vértices pendurados
+            % 1º losango
+            \node[bnode] (n2a) at (3.5,0.5) {};
+            \node[bnode] (n2b) at (-0.5,-3.5) {};
+
+            % 2º losango
+            \node[bnode] (n3a) at (-0.5,-5.5) {};
+            \node[bnode] (n3b) at (3.5,-9.5) {};
+
+            % 3º losango
+            \node[bnode] (n5a) at (9.5,-5.5) {};
+            \node[bnode] (n5b) at (5.5,-9.5) {};
+
+            % 4º losango
+            \node[bnode] (n4a) at (5.5,0.5) {};
+            \node[bnode] (n4b) at (9.5,-3.5) {};
+
+            % 1º losango (superior esquerdo)
+            \draw[arc] (a2) to (l2a);
+            \draw[arc] (l2a) to (m);
+            \draw[arc] (m) to (l2b);
+            \draw[arc] (l2b) to (a2);
+            \draw[arc] (l2a) to (n2a);
+            \draw[arc] (l2b) to (n2b);
+
+            % 2º losango (inferior esquerdo)
+            \draw[arc] (a3) to (l3b);
+            \draw[arc] (l3b) to (m);
+            \draw[arc] (m) to (l3a);
+            \draw[arc] (l3a) to (a3);
+            \draw[arc] (n3a) to (l3a);
+            \draw[arc] (n3b) to (l3b);
+
+            % 3º losango (inferior direito)
+            \draw[arc] (m) to (l5a);
+            \draw[arc] (l5a) to (a5);
+            \draw[arc] (a5) to (l5b);
+            \draw[arc] (l5b) to (m);
+            \draw[arc] (l5a) to (n5a);
+            \draw[arc] (l5b) to (n5b);
+
+            % 4º losango (superior direito)
+            \draw[arc] (a4) to (l4a);
+            \draw[arc] (l4a) to (m);
+            \draw[arc] (m) to (l4b);
+            \draw[arc] (l4b) to (a4);
+            \draw[arc] (n4a) to (l4a);
+            \draw[arc] (n4b) to (l4b);
+
+            % Arcos curvos externos e conexões
+            \draw[arc] (a3) to[out=120, in=240] (a2);
+            \draw[arc] (a2) to[out=30, in=150] (a4);
+            \draw[arc] (a5) to[out=210, in=330] (a3);
+            \draw[arc] (a2) to (A);
+            \draw[arc] (B) to (a3);
+        \end{scope}
+
+        % ~xi
+        \begin{scope}[name prefix=nxi-, shift={(15,0)}]
+            \node[draw=none, fill=none] (A) at (13,0) {$\ldots$};
+            \node[draw=none, fill=none] (B) at (13,-9) {$\ldots$};
+
+            % Vértices dos cantos e centro (espelhados)
+            \node[bnode, label=above:$a_{\bar{x}_i}^2$] (a2) at (9,0) {};
+            \node[bnode, label=below:$a_{\bar{x}_i}^3$] (a3) at (9,-9) {};
+            \node[bnode, label=above:$a_{\bar{x}_i}^4$] (a4) at (0,0) {};
+            \node[bnode, label=below:$a_{\bar{x}_i}^5$] (a5) at (0,-9) {};
+            \node[bnode] (m) at (4.5,-4.5) {};
+
+            % Vértices dos 4 losangos (espelhados)
+            \node[bnode] (l2a) at (5.5,-1) {};
+            \node[bnode] (l2b) at (8,-3.5) {};
+
+            \node[bnode] (l3a) at (8,-5.5) {};
+            \node[bnode] (l3b) at (5.5,-8) {};
+
+            \node[bnode] (l5a) at (1,-5.5) {};
+            \node[bnode] (l5b) at (3.5,-8) {};
+
+            \node[bnode] (l4a) at (3.5,-1) {};
+            \node[bnode] (l4b) at (1,-3.5) {};
+
+            % Vértices pendurados (espelhados)
+            % Espelho do 1º losango
+            \node[bnode] (n2a) at (5.5,0.5) {};
+            \node[bnode] (n2b) at (9.5,-3.5) {};
+
+            % Espelho do 2º losango
+            \node[bnode] (n3a) at (9.5,-5.5) {};
+            \node[bnode] (n3b) at (5.5,-9.5) {};
+
+            % Espelho do 3º losango
+            \node[bnode] (n5a) at (-0.5,-5.5) {};
+            \node[bnode] (n5b) at (3.5,-9.5) {};
+
+            % Espelho do 4º losango
+            \node[bnode] (n4a) at (3.5,0.5) {};
+            \node[bnode] (n4b) at (-0.5,-3.5) {};
+
+            % Espelho do 1º losango (superior direito)
+            \draw[arc] (a2) to (l2a);
+            \draw[arc] (l2a) to (m);
+            \draw[arc] (m) to (l2b);
+            \draw[arc] (l2b) to (a2);
+            \draw[arc] (l2a) to (n2a);
+            \draw[arc] (l2b) to (n2b);
+
+            % Espelho do 2º losango (inferior direito)
+            \draw[arc] (a3) to (l3b);
+            \draw[arc] (l3b) to (m);
+            \draw[arc] (m) to (l3a);
+            \draw[arc] (l3a) to (a3);
+            \draw[arc] (n3a) to (l3a);
+            \draw[arc] (n3b) to (l3b);
+
+            % Espelho do 3º losango (inferior esquerdo)
+            \draw[arc] (m) to (l5a);
+            \draw[arc] (l5a) to (a5);
+            \draw[arc] (a5) to (l5b);
+            \draw[arc] (l5b) to (m);
+            \draw[arc] (l5a) to (n5a);
+            \draw[arc] (l5b) to (n5b);
+
+            % Espelho do 4º losango (superior esquerdo)
+            \draw[arc] (a4) to (l4a);
+            \draw[arc] (l4a) to (m);
+            \draw[arc] (m) to (l4b);
+            \draw[arc] (l4b) to (a4);
+            \draw[arc] (n4a) to (l4a);
+            \draw[arc] (n4b) to (l4b);
+
+            % Arcos curvos externos e conexões (espelhados)
+            \draw[arc] (a3) to[out=60, in=300] (a2);
+            \draw[arc] (a2) to[out=150, in=30] (a4);
+            \draw[arc] (a5) to[out=330, in=210] (a3);
+            \draw[arc] (a2) to (A);
+            \draw[arc] (B) to (a3);
+        \end{scope}
+
         
-        \draw[arc] (a3) to[out=120, in=240] (a2);
-        \draw[arc] (a2) to (A);
-        \draw[arc] (B) to (a3);
-    \end{tikzpicture}
+        % Losango entre os gadgets (superiores)
+        \node[bnode] (c4a) at (12,1.75) {};
+        \node[bnode] (c4b) at (12,-1.75) {};
+        \node[bnode] (nc4a) at (12,3.25) {};
+        \node[bnode] (nc4b) at (12,-3.25) {};
+
+        \draw[arc] (xi-a4) to (c4a);
+        \draw[arc] (c4a) to (nxi-a4);
+        \draw[arc] (nxi-a4) to (c4b);
+        \draw[arc] (c4b) to (xi-a4);
+        \draw[arc] (c4a) to (nc4a);
+        \draw[arc] (c4b) to (nc4b);
+
+        % Losango entre gadgets (inferior)
+        \node[bnode] (c5a) at (12,-7.25) {};
+        \node[bnode] (c5b) at (12,-10.75) {};
+        \node[bnode] (nc5a) at (12,-5.75) {};
+        \node[bnode] (nc5b) at (12,-12.25) {};
+
+        \draw[arc] (xi-a5) to (c5a);
+        \draw[arc] (c5a) to (nxi-a5);
+        \draw[arc] (nxi-a5) to (c5b);
+        \draw[arc] (c5b) to (xi-a5);
+        \draw[arc] (c5a) to (nc5a);
+        \draw[arc] (c5b) to (nc5b);
+\end{tikzpicture}
