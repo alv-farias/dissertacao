@@ -114,7 +114,7 @@ Muitos conceitos de convexidade em grafos podem ser adaptados aos grafos orienta
 
 Vamos demonstrar que dada uma instância $F$ de \sam, onde $n$ é o número de variáveis, $m_2$ é o número de cláusulas com no máximo 2 literais e $m_3$ é o número de cláusulas com exatamente 3 literais, $F$ é satisfatível se e somente se o grafo orientado $D$ obtido na construção acima tem um conjunto de intervalo \pd de tamanho $k = 4n + m_2 + 3m_3$.
 
-Seja $F$ uma fórmula \sam~e $A$ uma atribuição de valores verdadeiros para $F$. Construímos um conjunto de intervalo $S_A$ da seguinte forma:
+Seja $F$ uma fórmula \sam~e $A$ uma atribuição de valores que satisfaz $F$. Construímos um conjunto de intervalo $S_A$ da seguinte forma:
 
 \begin{enumerate}
     \item Todos os vértices com grau total igual a 1 são adicionados a $S_A$ (\emph{extremos})
@@ -123,7 +123,7 @@ Seja $F$ uma fórmula \sam~e $A$ uma atribuição de valores verdadeiros para $F
     \item Para cada cláusula com exatamente 3 literais, seja $v \neq c^1_j$, se o vértice $v \in N^-(c^3_j)$ está em $S_A$, então adicionamos o vértice $c^2_j$ a $S_A$, caso contrário, adicionamos o vértice $c^1_j$. Perceba que pelo menos um dos vértices $c_j^2$ e $c_j^3$ devem ter um vizinho em $D_i$, se nenhum deles tem vizinhos em $D_i$ que estão em $S_A$, independente da escolha dentro da cláusula, adicionar apenas mais um vértice não permite contaminar todo o \emph{gadget}.
 \end{enumerate}
 
-Como $A$ é uma atribuição de valores verdade, cada cláusula deve ser satisfeita, com isso temos que cada \emph{gadget} $d_j$ de $D$ deve ter pelo menos um vizinho no conjunto de intervalo $S_A$ que estão em algum $d_i$. Neste caso, nas cláusulas com até dois literais, como já temos um vértice extremo, o vértice $c_i^2$ será contamidado pelo vértice extremo e sua vizinhança nos vértices de variáveis. Para as cláusulas com exatamente 3 literais, temos 2 vértices extremos ($l^1_j$ e $l^2_j$) e com isso, $c^1_j$ ou $c^2_j$ são adicionados a $S_A$, se $c^1_j$ é adicionado, $c^3_j$ é contaminado, e como temos que todas as cláusulas são satisfeitas, $c^2_j$ terá um vizinho do vértices de variáveis que está em $S_A$, logo, também é contaminado, caso $c^2_j$ seja adicionado ao conjunto, $c^1_j$ é contaminado e como $c^3_j$ tem um vizinho nos vértices de variáveis que está em $S_A$, também é contaminado. Portanto, $S_A$ é um conjunto de intervalo tal que $|S_A| = 4n+m_2+3m_3$.
+Como $A$ é uma atribuição de valores que satisfaz $F$, cada cláusula deve ser satisfeita, com isso temos que cada \emph{gadget} $d_j$ de $D$ deve ter pelo menos um vizinho no conjunto de intervalo $S_A$ que estão em algum $d_i$. Neste caso, nas cláusulas com até dois literais, como já temos um vértice extremo, o vértice $c_i^2$ será contamidado pelo vértice extremo e sua vizinhança nos vértices de variáveis. Para as cláusulas com exatamente 3 literais, temos 2 vértices extremos ($l^1_j$ e $l^2_j$) e com isso, $c^1_j$ ou $c^2_j$ são adicionados a $S_A$, se $c^1_j$ é adicionado, $c^3_j$ é contaminado, e como temos que todas as cláusulas são satisfeitas, $c^2_j$ terá um vizinho do vértices de variáveis que está em $S_A$, logo, também é contaminado, caso $c^2_j$ seja adicionado ao conjunto, $c^1_j$ é contaminado e como $c^3_j$ tem um vizinho nos vértices de variáveis que está em $S_A$, também é contaminado. Portanto, $S_A$ é um conjunto de intervalo tal que $|S_A| = 4n+m_2+3m_3$.
 
 Por outro lado, seja $S_A \subseteq V(D)$ um conjunto de intervalo tal que $|S_A| = 4n+m_2+3m_3 = k$, obtemos uma atribuição de valores $A$ da seguinte forma:
 \begin{enumerate}
@@ -422,7 +422,7 @@ Uma ilustração de um exemplo de construção para a prova do teorema~\ref{teo-
     \caption{$F = (x_1)\land (\overline{x_1} \lor x_2 \lor x_3) \land (x_2) \land (\overline{x_1} \lor \overline{x_2} \lor \overline{x_3})$}\label{reducaoInt}
 \end{figure}
 
-Além do número de intervalo, outro parâmetro bastante estudado é o número de envoltória que também se estende aos grafos orientados. Tendo com base o resultado de~\cite{PENSO201583} faremos uma redução do problema \sam~para o problema \hnd~em grafos planares.
+Além do número de intervalo, outro parâmetro bastante estudado é o número de envoltória que também é adaptado para aos grafos orientados. Tendo como base o resultado de~\cite{PENSO201583} faremos uma redução do problema \sam~para o problema \hnd~em grafos planares.
 
 
 
@@ -457,7 +457,7 @@ Além do número de intervalo, outro parâmetro bastante estudado é o número d
 
     Observe que $D$ tem $6m + 42n$ vértices pendurados e que inicialmente são adicionados ao conjunto de envoltória $S$. Perceba que em $D$, temos um $(a_{x_i}^2, a_{x_i}^1)$-caminho orientado $P_1$ como subgrafo e um subgrafo simétrico $P_2$. Perceba também que se o vértice $a_{x_i}^2 \notin S$ ($a_{\overline{x_i}}^2 \notin S$), o subgrafo $P_1$ ($P_2$) não será totalmente contaminado. Seja $A$ uma atribuição que satisfaz $F$, se $x_i = verdadeiro$, adicionamos o vértice $a_{x_i}^2$ ao conjunto, caso contrário, adicionamos o vértice $a_{\overline{x_i}}^2$.
     
-    Ao adicionarmos $a_{x_i}^2$, $P_1$ é totalmente contaminado, com isso, temos que $a_{x_i}^3$ também é contaminado, além disso, perceba que a contaminação sobe até alcançar os vértices $a_{x_i}^{10}$ e $a_{x_i}^9$, ambos os vértices sendo \emph{conectores}, podendo levar a contaminação para os \emph{gadgets} de cláusulas. O outro lado do \emph{gadget} $D_{x_i}$, não é contaminado totalmente apenas com a adição do vértice $a_{x_i}^2$, perceba que o vértice $a_{\bar{x_i}}^7$ precisa do vértice vizinho no \emph{gadget} da cláusula contaminado, para a sua contaminação ser possível, impedindo a contamição de todo o subgadget, ver figura~\ref{fig:proc-inf-portaojonas}. Se por acaso o literal negativo não aparecesse em nenhuma cláusula, o mesmo não teria os vértices vizinhos em um \emph{gadget} de cláusula e nem o vizinho $f_{\bar{x_i}}^7$, logo, o mesmo séria um vértice extremo e a contaminação ocorreria normalmente.
+    Ao adicionarmos $a_{x_i}^2$, $P_1$ é totalmente contaminado, com isso, temos que $a_{x_i}^3$ também é contaminado, além disso, perceba que a contaminação sobe até alcançar os vértices $a_{x_i}^{10}$ e $a_{x_i}^9$, ambos os vértices sendo \emph{conectores}, podendo levar a contaminação para os \emph{gadgets} de cláusulas. O outro lado do \emph{gadget} $D_{x_i}$, não é contaminado totalmente apenas com a adição do vértice $a_{x_i}^2$, perceba que o vértice $a_{\bar{x_i}}^7$ precisa do vértice vizinho no \emph{gadget} da cláusula contaminado, para a sua contaminação ser possível, impedindo a contaminação de todo o \emph{subgadget}, ver figura~\ref{fig:proc-inf-portaojonas}. Se por acaso o literal negativo não aparecesse em nenhuma cláusula, o mesmo não teria os vértices vizinhos em um \emph{gadget} de cláusula e nem o vizinho $f_{\bar{x_i}}^7$, logo, o mesmo séria um vértice extremo e a contaminação ocorreria normalmente.
 
     \begin{figure}[ht]
         \centering
