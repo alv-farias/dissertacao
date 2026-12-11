@@ -1,12 +1,12 @@
 \chapter{Conceitos Básicos}\label{2-conceitosbasicos}
 
-Nesta seção apresentamos conceitos básicos sobre \textit{grafos, digrafos e complexidade computacional} para explorarmos o problema do \emph{Espectro em convexidade} e outros problemas computacionais. Todos os conceitos abordados aqui foram inspirados nos livros \textit{Introduction to graph Theory}~\cite{west2001introduction}, \textit{Digraphs: Theory, Algorithms and Applications}~\cite{bang2001} e \textit{Introduction to Graph Convexity: An Algorithmic Approach}~\cite{julio}.
+Nesta seção apresentamos conceitos básicos sobre \textit{grafos, digrafos, convexidade em grafos e complexidade computacional} para explorarmos o problema do \emph{Espectro em convexidade} e outros problemas computacionais. Todos os conceitos abordados aqui foram inspirados nos livros \textit{Introduction to graph Theory}~\cite{west2001introduction}, \textit{Digraphs: Theory, Algorithms and Applications}~\cite{bang2001} e \textit{Introduction to Graph Convexity: An Algorithmic Approach}~\cite{julio}.
 
 \section{Grafos e Digrafos}
 
 Podemos definir um grafo simples da seguinte forma: uma dupla $G=(V,E)$, onde $V(G)$ é o conjunto de vértices do grafo $G$ e $E(G)$ é o conjunto de arestas (pares não ordenados de vértices $vu$ ou $uv$) do grafo $G$. Dizemos que os vértices ligados por uma aresta são suas \emph{extremidades}. Como se trata de grafos simples, não temos \emph{laços}, onde as extremidades de uma aresta são o mesmo vértice e também não temos \emph{arestas múltiplas}, ou seja, duas ou mais arestas compartilham as mesmas extremidades.
 
-Seja $vu \in E(G)$, dizemos então que esses vértices são adjacentes. Denotamos como vizinhança aberta de um vértice $v$, denotado por $N(v)$, o conjunto de todos os vértices adjacentes a $v$. Quando falamos de vizinhança fechada de $v$, o vértice $v$ também está no conjunto. Com o conceito de vizinhança podemos definir o \emph{grau} de um vértice como $d(v) = |N(v)|$.
+Seja $vu \in E(G)$, dizemos então que os vértices $u$ e $v$ são adjacentes. Denotamos como vizinhança aberta de um vértice $v$ $(N(v))$, o conjunto de todos os vértices adjacentes a $v$. Quando falamos de vizinhança fechada de $v$, o vértice $v$ também está no conjunto. Com o conceito de vizinhança podemos definir o \emph{grau} de um vértice como $d(v) = |N(v)|$.
 
 \begin{figure}[ht]
     \centering
@@ -16,7 +16,7 @@ Seja $vu \in E(G)$, dizemos então que esses vértices são adjacentes. Denotamo
 
 Um \emph{digrafo} (ou grafo direcionado) é uma dupla $D=(V,A)$, onde $V(D)$ é o conjunto de vértices do digrafo $D$ e $A(D)$ é o conjunto de arcos do digrafo $D$. Diferente das arestas em grafos simples, no contexto dos digrafos, um arco é um par ordenado de vértices. Seja $a=(u,v) \in A(D)$, dizemos que o vértice $u$ é a \emph{cauda} do arco $a$ e o vértice $v$ é \emph{cabeça} do arco $a$. Como temos que os arcos são pares ordenados de vértices, podemos dizer que no arco $(u,v)$, o vértice $v$ é \emph{sucessor} do vértice $u$ e que o vértice $u$ é \emph{predecessor} do vértice $v$. O grafo \emph{subjacente} de $D$ é o grafo sem as orientações dos arcos.
 
-Assim como nos grafos não orientados, o conceito de vizinhança se mantém, mas nesse caso, se divide em \emph{vizinhança de entrada} e \emph{vizinhança de saída}. Seja $v \in V(D)$, a vizinhança de entrada de $v$, denotado por $N^-(v)$, é o conjunto de todos os predecessores de $v$, já a vizinhança de saída de $v$, denotado por $N^+(v)$, é o conjunto de todos os sucessores de $v$. Com isso, podemos definir \emph{grau de entrada} de $v$ como $d^-(v) = |N^-(v)|$ e \emph{grau de saída} de $v$ como $d^+(v)=|N^+(v)|$. Um vértice $v$ é dito \emph{pequeno} se $d^-(v) \leq 2, d^+(v) \leq 2$ e $d(v) \leq 3$, um vértice é dito \emph{grande} e ele não for pequeno. O vértice $v_5$ na figura~\ref{fig:digrafo} é um exemplo de vértice \emph{pequeno}.
+Assim como nos grafos não orientados, o conceito de vizinhança se mantém, mas nesse caso, se divide em \emph{vizinhança de entrada} e \emph{vizinhança de saída}. Seja $v \in V(D)$, a vizinhança de entrada de $v$, denotado por $N^-(v)$, é o conjunto de todos os predecessores de $v$, já a vizinhança de saída de $v$, denotado por $N^+(v)$, é o conjunto de todos os sucessores de $v$. Com isso, podemos definir \emph{grau de entrada} de $v$ como $d^-(v) = |N^-(v)|$ e \emph{grau de saída} de $v$ como $d^+(v)=|N^+(v)|$. Um vértice $v$ é dito \emph{pequeno} se $d^-(v) \leq 2, d^+(v) \leq 2$ e $d(v) \leq 3$, onde $d(v)$ é o grau do vértice no grafo \emph{subjacente}, um vértice é dito \emph{grande} se ele não for pequeno. O vértice $v_5$ na figura~\ref{fig:digrafo} é um exemplo de vértice \emph{pequeno}. Além disso, se $d^+(v) \geq 1$ e $d^-(v) = 0$, temos que o vértice $v$ é um vértice \emph{fonte}. Se $d^-(v) \geq 1$ e $d^+(v)=0$, temos que o vértice $v$ é um vértice \emph{sumidouro}.
 
 Se o arco tem as extremidades no mesmo vértice, temos um \emph{laço}, os \emph{arcos múltiplos} são dois ou mais arcos que compartilham a mesma \emph{cabeça} e \emph{cauda}. Se temos laços e arcos múltiplos, se trata de um \emph{pseudodigrafo}, quando temos apenas arcos múltiplos, se trata de um \emph{multidigrafo}.
 
@@ -34,15 +34,39 @@ Se $G$ é um grafo simples e não contém ciclos, temos que $G$ é uma \emph{flo
 
 Uma \emph{imersão} de um grafo $G$ no plano, é uma função que associa cada vértice de $G$ à um ponto em $\mathbb{R}^2$ e a cada aresta $uv \in E(G)$ a uma $u,v$-curva poligonal simples. A interseção de arestas no plano é um \emph{cruzamento}. Um grafo $G$ é dito \emph{planar} se admite uma imersão no plano $\mathbb{R}^2$ sem cruzamento de arestas.
 
-Neste texto, quando falarmos grafos, estamos nos referindo à grafos simples, e grafos orientados, à digrafos com grafo subjacente sendo um grafo simples. Dado um grafo $G$, a orientação de $G$ é uma função que atribui para cada aresta $e=uv \in E(G)$ uma única orientação, $(u,v)$ ou $(v,u)$. Se o grafo $G$, é um \emph{grafo completo}, ou seja, para cada par de vértices $u,v \in V(G)$, temos uma aresta, ao orientarmos $G$, obtemos um \emph{torneio}.
+Neste texto, quando falarmos grafos, estamos nos referindo à grafos simples, e grafos orientados, à digrafos com grafo subjacente sendo um grafo simples. Dado um grafo $G$, a orientação de $G$ é uma função que atribui para cada aresta $e=uv \in E(G)$ uma única orientação, $(u,v)$ ou $(v,u)$. Se o grafo $G$, é um \emph{grafo completo}, ao orientarmos $G$, obtemos um \emph{torneio}.
 
-Os conceitos de caminhos e ciclos também existem em grafos direcionados, basicamente ao invés de termos arestas, temos arcos, ou seja, um ($v_i,v_k$)-caminho direcionado, é uma sequência de vértices sem repetição ($v_i, v_{i+1}, \ldots, v_k$) em que os arcos $(v_i, v_{i+1}) \in A(D)$ para $i \in \{1, \ldots, k-1\}$, vale ressaltar que um ($u,v$)-caminho direcionado não significa que temos um ($v,u$)-caminho direcionado. O grafo orientado $D$ é conexo, se o grafo subjacente de $D$ é conexo. Dizemos que o grafo orientado é \emph{fortemente} conexo se para todo par de vértices $u,v \in V(D)$ existe um ($u,v$)-caminho direcionado e um ($v,u$)-caminho direcionado.
+Os conceitos de caminhos e ciclos também existem em grafos direcionados, basicamente ao invés de termos arestas, temos arcos, ou seja, um ($v_i,v_k$)-caminho direcionado, é uma sequência de vértices sem repetição ($v_i, v_{i+1}, \ldots, v_k$) em que os arcos $(v_i, v_{i+1}) \in A(D)$ para $i \in \{1, \ldots, k-1\}$, vale ressaltar que um ($u,v$)-caminho direcionado não significa que temos um ($v,u$)-caminho direcionado. Um ciclo direcionado segue o mesmo conceito mas o vértice inicial da sequência é o mesmo vértice do final da sequência. Vale ressaltar que um caminho direcionado é um caminho orientado, mas um caminho orientado não precisa ter todas as arestas em uma mesma direção. O grafo orientado $D$ é conexo, se o grafo subjacente de $D$ é conexo. Dizemos que o grafo orientado é \emph{fortemente} conexo se para todo par de vértices $u,v \in V(D)$ existe um ($u,v$)-caminho direcionado e um ($v,u$)-caminho direcionado.
 
 \section{Convexidade em Grafos (orientados)}
 
-O que seria a convexidade em grafos? Como esse conceito se traduz?
+Seja $V$ um conjunto finito não vazio qualquer. Uma família $\mathcal{C}$ de subconjuntos de $V$ é dita convexidade sobre $V$ se:
 
-O \emph{número de intervalo} foi introduzido em~\cite{HARARY199389} e em~\cite{CHARTRAND2000181} o parâmetro foi traduzido para grafos orientados. Ainda em~\cite{CHARTRAND2000181} foram introduzidos dois parâmetros importantes para o estudo do espectro. O \emph{número de intervalo inferior}, denotado por $in^-(G)$ e o \emph{número de intervalo superior}, denotado por $in^+(G)$. Basicamente, são o menor valor obtido dentre todas as possíveis orientações de $G$ e o maior valor obtido dentre todas as possíveis orientações de $G$.
+\begin{enumerate}
+    \item $\emptyset, V \in \mathcal{C}$
+    \item $\mathcal{C}$ é fechado sob interseção
+\end{enumerate}
+
+Como dito na seção~\ref{1-introducao}, como temos um conjunto finito, a propriedade da união infinita de convexos aninhada pode ser desconsiderada. Seja $C \in \mathcal{C}$, temos que $C$ é um conjunto convexo. Seja $V$ um conjunto finito não vazio, o \emph{fecho convexo} de $S \subseteq V$ na convexidade $\mathcal{C}$, é o menor conjunto convexo $conv_\mathcal{C}(S)$ que contém $S$. Como vimos na seção~\ref{1-introducao}, temos que $conv_\mathcal{C}$ é um \emph{operador de fecho}. Seja $S \subseteq V$ um convexo em $\mathcal{C}$. Seja $x \in S$, temos que se $x \notin conv(S \backslash \{x\})$, $x$ é um \emph{vértice extremo}. $Ext(S)$ é o conjunto de vértices extremos em $S$.
+
+Seja I$: 2^V \rightarrow 2^V$, dizemos que I é uma \emph{função de intervalo} sobre $V$, se para todo $S, S' \subseteq V$ temos que: $S \subseteq \text{I}(S)$, $S \subseteq S' \implies \text{I}(S) \subseteq \text{I}(S')$ e I$(\emptyset) = \emptyset$. Na seção~\ref{1-introducao}, vemos que toda função de intervalo induz uma convexidade. Uma convexidade $\mathcal{C}$ induzida por uma função de intervalo é chamada de \emph{convexidade de intervalo}.
+
+Temos que o fecho convexo $conv(S)$, pode ser obtido por meio da aplicação sucessiva da função de intervalo I$(S)$, com isso temos que:
+
+\[
+conv(S) = \bigcup_{k=1}^{\infty}\text{I}^k(S)
+\]
+
+Perceba que o indice $k$ indica a $k$-ésima iteração da função de intervalo, em grafos teriamos que $k \leq n$, onde $n$ é o número de vértices. O parâmetro \emph{tempo de iteração} ($ti(S)$) de um subconjunto $S\subseteq V$, introduzido em~\cite{harary1981} é o menor inteiro $k$, tal que $\text{I}^k(S) = conv(S)$.
+
+Seja $G$ um grafo, dizemos que $\mathcal{C}$ é uma convexidade em $G$ se $\mathcal{C}$ é uma convexidade de intervalos sobre $V(G)$. Todos os conceitos apresentados até aqui, valem quando trazemos para a convexidade em grafos. Neste trabalho, a função de intervalo é baseada em caminhos, ou seja, dado dois vértices $a,b \in V(G)$, I$(a,b)$ retorna todos os vértices em um ($a,b$)-caminho. No caso orientado (direcionado), I$(a,b)$ retorna todos os vértices um caminho ($a,b$)-caminho direcionado ou um ($b,a$)-caminho direcionado.
+
+Existem várias convexidades em grafos baseadas em caminhos, alguns exemplos são a convexidade \emph{geodésica}, onde I$(a,b)$ retorna todos os vértices em um ($a,b$)-caminho mínimo, a convexidade \emph{monofônica}, onde I$(a,b)$ retorna todos os vértices em um ($a,b$)-caminho induzido, a convexidade $P_3^*$, onde I$(a,b)$ retorna todos os vértices em um ($a,b$)-caminho induzido de tamanho 2. Todos esses exemplos podem ser adaptados para os casos orientados (direcionado). O principal objeto de estudo deste trabalho é a convexidade $\overrightarrow{P_3}$, onde, I$(a,b)$ retorna todos os vértices em um ($a,b$)-caminho direcionado ou ($b,a$)-caminho direcionado de tamanho 2.
+
+Seja $S \subseteq V(G)$, se $conv(S) = V(G)$, temos que $S$ é um conjunto de envoltória. O \emph{número de envoltória} $hn(G)$ ($\overrightarrow{hn}$, no caso orientado) é o tamanho do menor conjunto de envoltória em $G$, vale ressaltar que podemos ter vários conjuntos de envoltória em um grafo $G$. Lembre que podemos aplicar a função de intervalo várias vezes para obtermos o fecho convexo. Quando aplicamos a função de intervalo, dizemos que os novos vértices que a função retorna são vértices \emph{contaminados} pelo conjunto inicial. Várias outras denominações pode aparecer na literatura, como \emph{infectar} ou \emph{gerar}. Os vértices contaminados podem auxiliar a contaminar outros vértices em $G$.
+
+Seja $S \subseteq V(G)$, se I$(S) = V(G)$, ou seja, em apenas uma iteração da função de intervalo sobre o conjunto $S$, todo o grafo $G$ foi contaminado, temos que $S$ é um conjunto de intervalo. O \emph{número de intervalo} introduzido em~\cite{HARARY199389} é o tamanho do menor conjunto de intervalo em $G$, podemos ter vários conjuntos de intervalo em um grafo $G$. Em~\cite{CHARTRAND2000181} o parâmetro foi adaptado para grafos orientados. Muitos outros parâmetros foram introduzidos e estudados, mas o \emph{número de intervalo} e \emph{número de envoltória} na convexidade $\overrightarrow{P_3}$ são o foco deste trabalho. 
+
 
 \section{Complexidade Computacional}
 

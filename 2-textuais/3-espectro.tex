@@ -2,17 +2,19 @@
 
 Dado um grafo $G$ e um parâmetro de convexidade, o \emph{espectro} de um determinado parâmetro é o conjunto de valores que o mesmo assume em todas as possíveis orientações de $G$, denotado por $S_c$, onde $c$ é uma convexidade de sua escolha, por exemplo, $S_g$ é o espectro \emph{geodésico}. O problema do espectro em convexidade busca entender principalmente como as orientações de um determinado grafo afetam o valor de um determinado parâmetro. Formalmente o conceito de espectro foi introduzido na convexidade geodésica em~\cite{CHANG2004}, em que o parâmetro estudado foi o \emph{número de intervalo} que também é chamado de \emph{número geodésico}, também foi introduzido o conceito de \emph{espectro geodésico forte}, em que temos apenas orientações fortes do grafo $G$, vale ressaltar que um grafo $G$ tem orientações fortes se e somente se não tem pontes e é conexo. Dizemos que o espectro é \emph{contínuo} se o mesmo assume todos os valores inteiros no intervalo entre o limite inferior e o limite superior.
 
+Em~\cite{CHARTRAND2000181} foram introduzidos dois parâmetros importantes para o estudo do espectro. O \emph{número de intervalo inferior}, denotado por $in^-(G)$ e o \emph{número de intervalo superior}, denotado por $in^+(G)$. Basicamente, são o menor valor obtido dentre todas as possíveis orientações de $G$ e o maior valor obtido dentre todas as possíveis orientações de $G$. Observe que os parâmetros $in^-(G)$ e $in^+(G)$ são os limites de qualquer espectro do número de intervalo.
+
 % Em~\cite{Lu2007}, por exemplo, é investigado se para algum grafo $G$, o \emph{número de intervalo} $in(G)$ está no seu espectro geodésico e investiga quais classes de grafos possuem a propriedade $in(G) \in S_g(G)$ ou $in(G) \notin S_g(G)$.
 
 % O \emph{número de intervalo} foi introduzido em~\cite{HARARY199389} e em~\cite{CHARTRAND2000181} o parâmetro foi traduzido para grafos orientados. Ainda em~\cite{CHARTRAND2000181} foram introduzidos dois parâmetros importantes para o estudo do espectro. O \emph{número de intervalo inferior}, denotado por $in^-(G)$ e o \emph{número de intervalo superior}, denotado por $in^+(G)$. Basicamente, são o menor valor obtido dentre todas as possíveis orientações de $G$ e o maior valor obtido dentre todas as possíveis orientações de $G$.
 
-Observe que os parâmetros $in^-(G)$ e $in^+(G)$ são os limites de qualquer espectro do número de intervalo. Em~\cite{HARARY199389} o seguinte problema na convexidade geodésica foi enunciado:
+Em~\cite{HARARY199389} o seguinte problema na convexidade geodésica foi enunciado:
 
 \begin{pro}
 	Para cada grafo conexo $G$ e todo inteiro $k$ com $in^-(G) \leq k \leq in^+(G)$, existe uma orientação $D$ de $G$ com $g(D) = k$?
 \end{pro}
 
-A resposta para este problema é não e é apresentada no mesmo artigo, a justificativa é que a inversão de um arco $a$ para obter uma nova orientação do grafo $G$, não garante que o valor do \emph{número de intervalo} varia em no máximo 1. Além disso, é caracterizado o espectro em algumas classes de grafos, tendo resultados de continuidade e resultados em que o espectro tem um \emph{gap} entre os valores.
+A resposta para este problema é não e é apresentada no mesmo artigo, a justificativa é que a inversão de um arco $a$ para obter uma nova orientação do grafo orientado $G$, não garante que o valor do \emph{número de intervalo} varia em no máximo 1. Além disso, é caracterizado o espectro em algumas classes de grafos, tendo resultados de continuidade e resultados em que o espectro tem um \emph{gap} entre os valores.
 
 \begin{theorem}[\cite{CHANG2004}]
 	Para todo $n \geq 3$, seja $C_n$ um ciclo com $n$ vértices, $S_g(C_n) = \{3\} \cup \{2s \lvert 1 \leq s \leq \floor{\frac{n}{2}}\}$
@@ -141,13 +143,16 @@ O resultado da continuidade do espectro pode ser visto como um teorema que utili
       \item  \textit{\textbf{Para árvores $T$:} $S_{\overrightarrow{P_3}}(T) = \{in^{-}(T), \ldots, n\}$, \textit{onde $in^-(T)$ é o menor valor do número de intervalo entre todas as orientações.}
       \item \textbf{Para caminhos $P_n$:} $S_{\overrightarrow{P_3}}(P_n) = \{\ceil{\frac{n+1}{2}}, \ldots, n\}$.}
       \item \textit{\textbf{Para ciclos $C_n$: } $S_{\overrightarrow{P_3}}(C_n) = \{\ceil{\frac{n}{2}}, \ldots, n-1\}$ se $n$ for ímpar, e $S_{\overrightarrow{P_3}}(C_n) = \{\frac{n}{2}, \ldots, n \}$ se $n$ for par.}
+      \item \textit{\textbf{Para torneios $T_n$: } $S_{\overrightarrow{P_3}}(T_n) = \{2, \ldots, \ceil{2\log_{\frac{4}{3}}n}\}$ para $n\geq 4$. Perceba que para $n=3$ ou $n=2$ é trivial que $S_{\overrightarrow{P_3}} = \{2\}$}.
   \end{itemize}
 
   \begin{proof}
     A demonstração divide-se na análise dos limites extremos para cada classe e, subsequentemente, na prova da continuidade do espectro entre esses limites.
 
     \begin{enumerate}[leftmargin=*]
-        \item \textbf{Limites Superiores:} Em~\cite{CHARTRAND2002115} temos que um vértice é extremo se ele é fonte, sumidouro ou transitivo. Além disso, todos os vértices extremos em um grafo orientado conexo devem estar em um conjunto de envoltória~\cite{CHARTRAND2003}. Como árvores, caminhos e ciclos pares são grafos bipartidos\cite{west2001introduction}, é possível orientar suas arestas de modo que uma partição $A$ do conjunto de vértices contenha apenas fontes e uma partição $B$ contenha apenas sumidouros. Nessa orientação, todos os vértices são considerados extremos, portanto, $\overrightarrow{in}(D)_T = \overrightarrow{in}(D)_{P_n} = \overrightarrow{in}(D)_{C_{2k}} = n$. Por outro lado, por conta da paridade, ciclos ímpares não são bipartidos. É fácil ver que pelo menos um vértice no ciclo terá vizinho de entrada e um vizinho de saída para maximizar o número de vértices extremos, logo, obtemos $in(D)_{C_{2k+1}} = n-1$.
+        \item \textbf{Limites Superiores:} Em~\cite{CHARTRAND2002115} temos que um vértice é extremo se ele é fonte, sumidouro ou transitivo. Além disso, todos os vértices extremos em um grafo orientado conexo devem estar em um conjunto de envoltória~\cite{CHARTRAND2003}. Como árvores, caminhos e ciclos pares são grafos bipartidos~\cite{west2001introduction}, é possível orientar suas arestas de modo que uma partição $A$ do conjunto de vértices contenha apenas fontes e uma partição $B$ contenha apenas sumidouros. Nessa orientação, todos os vértices são considerados extremos, portanto, $\overrightarrow{in}(D)_T = \overrightarrow{in}(D)_{P_n} = \overrightarrow{in}(D)_{C_{2k}} = n$. Por outro lado, por conta da paridade, ciclos ímpares não são bipartidos. É fácil ver que pelo menos um vértice no ciclo terá vizinho de entrada e um vizinho de saída para maximizar o número de vértices extremos, logo, obtemos $in(D)_{C_{2k+1}} = n-1$.
+        
+        Em~\cite{Medeiros2024Convexidade} temos que para torneios com $n \geq 4$ vértices, $\overrightarrow{in}_{P_3} \leq \ceil{2\log_{\frac{4}{3}}n}$. Perceba que para torneios com $n = 3$, temos apenas duas orientações possíveis, um ciclo direcionado ou um torneio com uma fonte e um sumidouro, em ambos os casos, temos que $\overrightarrow{in}_{P_3} = 2$. Para $n =2$, sempre temos que adicionar os dois vértices ao conjunto de intervalo.
 
         \item \textbf{Limites Inferiores:} Pela função de intervalo da convexidade $\overrightarrow{P_3}$ se o vértice $v$ tem pelo menos um vizinho de saída e um vizinho de entrada no conjunto de envoltória $S$, $v \in S$. Consequentemente, os vértices que pertencem a $V(G) \setminus S$ formam, obrigatoriamente, um conjunto independente no grafo.
     
@@ -155,7 +160,9 @@ O resultado da continuidade do espectro pode ser visto como um teorema que utili
     
         Para caminhos $P_n$, os vértices das extremidades são folhas, logo são vértices extremos e devem pertencer a um conjunto de envoltória $S$. Os $n-2$ vértices internos formam um subcaminho cujo maior conjunto independente tem tamanho $\floor{\frac{n-2}{2}}$. Assim, o tamanho mínimo de $S$ é $2 + (n-2) - \floor{\frac{n-2}{2}} = \ceil{\frac{n+1}{2}}$, limite alcançado orientando o caminho para uma só direção.
 
-        \item \textbf{Continuidade do Espectro:} Pelo Teorema\ref{teo:inv}, temos de forma direta que o espectro para árvores, caminhos e ciclos são contínuos.
+        Para torneios com $n \geq 4$ vértices, basta orientarmos de maneira que tenhamos uma fonte $s$ e um sumidouro $t$, dessa forma, para todo vértice $v \neq \{s,t\}$ temos um caminho direcionado de tamanho 2 passando por $v$ em que $s$ e $t$ são as extremidades. Dessa forma, obtemos um torneio com $\overrightarrow{in}_{P_3} = 2$.
+
+        \item \textbf{Continuidade do Espectro:} Pelo Teorema~\ref{teo:inv}, temos que o espectro para árvores, caminhos, ciclos e torneios são contínuos.
     \end{enumerate}  
 
 \end{proof}
